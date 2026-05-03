@@ -1,0 +1,53 @@
+name: doc-engine-infra
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: doc-engine-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: docengine
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - engine
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 1g
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: doc-engine-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 30s
+    networks:
+      - engine
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 6g
+
+networks:
+  engine:
+    name: doc-engine-net
+
+volumes:
+  pgdata:
+    name: doc-engine-pgdata
+  ollama_data:
+    name: doc-engine-ollama-data

@@ -1,0 +1,32 @@
+ACME STANDARD SERVICES AGREEMENT — SAMPLE (DEMO PURPOSES ONLY)
+
+Effective date: 2026-01-15
+Parties: Acme Logistics LLC (“Provider”) and Contoso Holdings Inc. (“Client”).
+
+1. TERMS
+The Provider will deliver warehousing and shipment routing according to Exhibit A rates.
+Fees are invoiced monthly. Late fees apply after fifteen (15) days.
+
+2. LIABILITY
+Neither party shall be liable for indirect or consequential losses. Total liability for any
+calendar year shall not exceed the amounts paid by Client under this agreement during the prior
+calendar year, except in cases of willful misconduct or gross negligence.
+
+3. COMPLIANCE
+Client represents that shipments do not violate export controls or hazardous materials laws.
+Clients must disclose restricted items before tendering goods to the Provider.
+
+4. SIGNATURES
+Executed as of the Effective date stated above.
+
+For Client (Contoso Holdings Inc.)
+
+Signature: _____________________________   Name: Dana Rivera
+
+Date signed: ___________________________
+
+For Provider (Acme Logistics LLC)
+
+Signature: _____________________________   Name: Luis Ortega
+
+Date signed: ___________________________

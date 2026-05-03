@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build API image
+        run: docker compose build app
+
+      - name: Start Postgres only (tests do not need Ollama)
+        run: docker compose up -d db
+
+      - name: Wait for Postgres
+        run: |
+          for i in $(seq 1 40); do
+            if docker compose exec -T db pg_isready -U postgres; then
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1
+
+      - name: Run pytest (same network as db; skip heavy Ollama service)
+        run: docker compose run --rm --no-deps app pytest -q
